@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>BINUS @Malang · Sports Facility Booking</title>
+<meta name="claude:search" content="Aplikasi web pemesanan lapangan olahraga kampus (basket, futsal, voli, badminton). Pengguna terdaftar login dengan NIM, email, dan password, mengecek slot satu jam, memesan, check-in, dan membatalkan booking. Administrator mengelola fasilitas, jam operasional, pengguna, dan melihat laporan harian atau bulanan. Tampilan terang dan gelap.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7f8;--cd:#fff;--tx:#1b2a2f;--mu:#5b6c8f;--ln:#d5e0e2;--ac:#0e7c86;--ok:#2e9e83;--er:#c8553d;--wa:#b87a14;--hd:#0b3c49;--ct:#fff;--sf:#eaf2f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1d;--cd:#16262b;--tx:#e6eef0;--mu:#9bb0b6;--ln:#29414a;--ac:#35b3bf;--ok:#4cc3a3;--er:#e57a64;--wa:#e8b04e;--hd:#0a2a33;--sf:#1c3037;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1d;--cd:#16262b;--tx:#e6eef0;--mu:#9bb0b6;--ln:#29414a;--ac:#35b3bf;--ok:#4cc3a3;--er:#e57a64;--wa:#e8b04e;--hd:#0a2a33;--sf:#1c3037;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hd)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hd);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap}
+header b{font-size:16px}header small{opacity:.8;display:block}
+main{max-width:1000px;margin:0 auto;padding:16px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+nav button,.bt{border:1px solid var(--ln);background:var(--cd);color:var(--tx);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on,.bt.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.bt.d{border-color:var(--er);color:var(--er)}.bt.s{padding:4px 10px;font-size:13px}
+.cd{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}h3{margin:0 0 8px;font-size:15px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 2px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 160px}.row>button{flex:0 0 auto}
+.lg{max-width:400px;margin:40px auto}
+.m{padding:10px 12px;border-radius:8px;margin-bottom:12px;border:1px solid}.m.ok{border-color:var(--ok);color:var(--ok)}.m.err{border-color:var(--er);color:var(--er)}.m.in{border-color:var(--ac);color:var(--tx);background:var(--sf)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sl{border:1px solid var(--ln);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--cd)}
+.sl.Available{border-color:var(--ok)}.sl.Booked{border-color:var(--er)}.sl.Closed,.sl.Lewat{opacity:.6}
+.ch{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor}
+.Available,.Confirmed,.CheckedIn,.Completed{color:var(--ok)}.Booked,.Cancelled,.Expired{color:var(--er)}.Closed,.Lewat{color:var(--mu)}.Confirmed{color:var(--ac)}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}.kp div{background:var(--sf);border-radius:10px;padding:10px}.kp b{font-size:22px;display:block}
+.mu{color:var(--mu);font-size:13px}.nt{padding:10px 12px;border:1px solid var(--ln);border-radius:10px;margin-bottom:8px}.nt.nw{border-color:var(--ac);background:var(--sf)}footer{padding:0 16px 24px;max-width:1000px;margin:auto}
+:root{--bg:#eef2f6;--cd:#fff;--tx:#0d1b2a;--mu:#5a6b80;--ln:#dbe3ec;--ac:#2557ff;--ok:#12805c;--er:#d1343b;--hd:#0d1b2a;--sf:#e8eefc;--yl:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121c;--cd:#111c2b;--tx:#e8eef6;--mu:#8da0b6;--ln:#22324a;--ac:#6f93ff;--ok:#3ccf9b;--er:#ff7a80;--hd:#060d16;--sf:#16253d}}
+:root[data-theme="dark"]{--bg:#0a121c;--cd:#111c2b;--tx:#e8eef6;--mu:#8da0b6;--ln:#22324a;--ac:#6f93ff;--ok:#3ccf9b;--er:#ff7a80;--hd:#060d16;--sf:#16253d}
+body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.dsp,.sl b,.kp b,header b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.01em}
+h2{font-size:26px;font-weight:700}header b{font-size:22px;font-weight:700}.br{display:flex;gap:10px;align-items:center}
+:focus-visible{outline:3px solid var(--yl);outline-offset:2px}.bt{border-radius:10px;font-weight:500}.bt.p{background:var(--ac)}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:22px;border-radius:18px;margin-bottom:14px;color:#fff;background:radial-gradient(circle at 86% 50%,transparent 0 44px,rgba(255,255,255,.2) 44px 46px,transparent 46px),linear-gradient(90deg,transparent calc(86% - 1px),rgba(255,255,255,.2) calc(86% - 1px) 86%,transparent 86%),var(--hd)}
+.hero small{display:block;opacity:.75}.hero h1{margin:0;font-size:44px;line-height:1}.nx{text-align:right;padding-right:6px}.nx b{display:block;font:700 24px "Barlow Condensed",sans-serif;color:var(--yl)}
+.fc,.ds{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.ds{margin-top:12px;align-items:stretch}
+.ft{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--ln);border-radius:12px;background:var(--cd);color:var(--tx);font:500 15px inherit;white-space:nowrap;cursor:pointer}.ft span{font-size:20px}.ft.on{border-color:var(--ac);background:var(--sf);font-weight:700}
+.dc{flex:0 0 auto;width:58px;padding:8px 0;text-align:center;border:1.5px solid var(--ln);border-radius:12px;background:var(--cd);color:var(--tx);cursor:pointer;font:inherit}.dc small{display:block;color:var(--mu)}.dc b{font:700 26px "Barlow Condensed",sans-serif}.dc.on{background:var(--ac);border-color:var(--ac);color:#fff}.dc.on small{color:#fff;opacity:.85}.dp{width:auto;flex:0 0 auto}
+.gr{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}.sl{flex-direction:row;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid var(--ln);border-radius:12px}.sl b{font-size:26px;line-height:1}.sl .ch{margin-left:auto;align-self:center!important}.sl.Available{box-shadow:inset 5px 0 0 var(--ok)}.sl.Booked{box-shadow:inset 5px 0 0 var(--er)}
+.bk{position:fixed;inset:0;background:rgba(5,10,18,.55);z-index:20}.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:560px;margin:auto;background:var(--cd);border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}.sheet h3{font-size:30px;margin:6px 0 2px}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.tk{background:var(--cd);border:1.5px solid var(--ok);border-radius:16px;padding:16px;margin-bottom:14px;animation:pop .3s ease-out}.tk .no{color:var(--ok);font-weight:700}.tk h3{font-size:30px;margin:6px 0 2px}.tk .perf{border-top:2px dashed var(--ln);margin:12px 0}@keyframes pop{from{transform:scale(.96);opacity:0}}
+.toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 70px);max-width:520px;margin:auto;z-index:30;background:var(--cd);animation:tt 4.5s forwards}@keyframes tt{0%{transform:translateY(-12px);opacity:0}8%,85%{transform:none;opacity:1}100%{opacity:0;visibility:hidden}}
+.cards table,.cards tbody{display:block}.cards tr:first-child{display:none}.cards tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}.cards tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--cd)}.cards td{padding:0;border:0;white-space:normal}.cards td:nth-child(1){flex-basis:100%;order:0;color:var(--mu);font-size:12px}.cards td:nth-child(2){order:1;flex:1;font:700 24px "Barlow Condensed",sans-serif}.cards td:nth-child(5){order:2}.cards td:nth-child(3),.cards td:nth-child(4){order:3;color:var(--mu)}.cards td:nth-child(6){order:4;flex-basis:100%;margin-top:6px}
+.kp b{font-size:36px}.kp div{border-radius:14px}.lh{display:flex;align-items:center;gap:12px;margin-bottom:10px;color:var(--ac)}.lh h1{margin:0;font-size:34px;line-height:1;color:var(--tx)}.lg{margin:24px auto}
+nav button{display:flex;gap:6px;align-items:center}nav i{font-style:normal}nav button.on{background:var(--ac)}
+@media(max-width:720px){main{padding-bottom:96px}nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--ln);z-index:9;gap:2px}nav button{flex:1 0 auto;flex-direction:column;gap:0;border:0;background:none;padding:4px 10px;min-width:64px}nav button.on{background:none;color:var(--ac);font-weight:700}nav i{font-size:20px}nav span{font-size:11px}.hero h1{font-size:36px}}
+.nx .cdn{display:block;font:700 20px "Barlow Condensed",sans-serif;color:#fff;margin-top:2px}.cdn{font-variant-numeric:tabular-nums}.cards .cdn{display:block;font-size:13px}
+@media(max-width:720px){.ov:not(.cards) table,.ov:not(.cards) tbody{display:block}.ov:not(.cards) tr:first-child{display:none}.ov:not(.cards) tr{display:block;padding:8px 12px;border:1.5px solid var(--ln);border-radius:12px;margin-bottom:8px;background:var(--cd)}.ov:not(.cards) td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border:0;white-space:normal;text-align:right}.ov:not(.cards) td::before{content:attr(data-label);color:var(--mu);font-size:12px;text-align:left;flex:0 0 auto}.ov:not(.cards) td:first-child{font-weight:700}.kp{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+let off=null;const now=()=>off?new Date(off):new Date();
+const T=(d,h)=>new Date(d+"T"+pad(h)+":00:00"),hh=h=>pad(h)+":00",G=15;
+const H=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const LG='<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="26" height="18" rx="3"/><path d="M15 6v18M2 15h5M23 15h5"/><circle cx="15" cy="15" r="4"/></svg>',IC={Basketball:"🏀",Futsal:"⚽",Volleyball:"🏐",Badminton:"🏸"},IT={avail:"📅",mine:"🎟️",nt:"🔔",fac:"🏟️",sch:"⏰",bk:"📋",usr:"👥",rep:"📊"},L={CheckedIn:"Checked In"},RL={FacilityManager:"Facility Manager"},REG=["Student","Lecturer","Staff"],K="sfbs.v1";
+let db=null;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+function seed(){const t=new Date(),y=new Date(t-864e5),n=new Date(+t+864e5),U=(i,nim,name,em,pw,role)=>({id:i,nim,name,em,pw:H(pw),role,a:1}),B=(id,u,f,d,h,s)=>({id,u,f,d:ds(d),h,s,c:t.toISOString()});
+return{n:7,u:[U(1,"2501234567","Rina Putri","mahasiswa@binus.ac.id","student123","Student"),U(2,"D0012","Dr. Budi Santoso","dosen@binus.ac.id","dosen123","Lecturer"),U(3,"S2201","Sari Wulandari","staf@binus.ac.id","staf123","Staff"),U(4,"A0001","Admin Fasilitas","admin@binus.ac.id","admin123","Administrator"),U(5,"M0001","Manajer Fasilitas","manager@binus.ac.id","manager123","FacilityManager")],
+f:[{id:1,name:"Basketball Court",t:"Basketball",a:1},{id:2,name:"Futsal Court",t:"Futsal",a:1},{id:3,name:"Volleyball Court",t:"Volleyball",a:1},{id:4,name:"Badminton Court",t:"Badminton",a:1}],s:{o:6,c:19,cl:[]},
+b:[B("BK001",1,2,y,16,"CheckedIn"),B("BK002",2,1,y,9,"Cancelled"),B("BK003",3,4,y,10,"Confirmed"),B("BK004",1,1,n,10,"Confirmed"),B("BK005",2,3,n,15,"Confirmed"),B("BK006",3,2,t,18,"Confirmed")]}}
+if(!db||!db.u)db=seed();if(!db.nt)db.nt=[];if(!db.rp)db.rp=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}},fac=i=>db.f.find(x=>x.id===i),usr=i=>db.u.find(x=>x.id===i);
+const S={u:null,tab:"avail",f:1,d:ds(now()),m:null,pend:null,done:null,cf:null,rt:"d",rd:ds(now()),rm:ds(now()).slice(0,7),att:0,lock:0};
+// status booking (state machine): Confirmed -> Checked In -> Completed; Confirmed -> Expired; Cancelled
+function st(b){if(b.s==="Cancelled")return b.s;const a=T(b.d,b.h),n=now();
+ if(b.s==="Confirmed")return n>new Date(+a+G*6e4)?"Expired":"Confirmed";
+ if(b.s==="CheckedIn")return n>=new Date(+a+36e5)?"Completed":"CheckedIn";return b.s}
+const live=b=>["Confirmed","CheckedIn"].includes(st(b));
+function slot(f,d,h){const x=fac(f);if(!x||!x.a||db.s.cl.some(c=>c.d===d))return{s:"Closed"};if(T(d,h)<=now())return{s:"Lewat"};
+ const b=db.b.find(b=>b.f===f&&b.d===d&&b.h===h&&live(b));return b?{s:"Booked",b}:{s:"Available"}}
+function validate(u,f,d,h){const x=fac(f);if(!x||!x.a)return"Fasilitas tidak tersedia";if(d<ds(now()))return"Tanggal booking tidak boleh di masa lalu";
+ if(h<db.s.o||h+1>db.s.c)return"Di luar jam operasional ("+hh(db.s.o)+"-"+hh(db.s.c)+")";
+ const s=slot(f,d,h).s;if(s==="Closed")return"Slot ditutup oleh Administrator";if(s==="Booked")return"Slot sudah dipesan pengguna lain";if(s==="Lewat")return"Waktu slot sudah lewat";
+ if(db.b.some(b=>b.u===u.id&&b.d===d&&b.h===h&&live(b)))return"Anda sudah memiliki booking pada slot waktu yang sama";return""}
+function cerr(u,b){if(!b)return"Booking tidak ditemukan";if(b.u!==u.id&&u.role!=="Administrator")return"Anda tidak berhak membatalkan booking ini";
+ const s=st(b);if(s!=="Confirmed")return"Booking berstatus "+(L[s]||s)+" tidak dapat dibatalkan";if(now()>=T(b.d,b.h))return"Hanya dapat dibatalkan sebelum waktu bermain";return""}
+const msg=(k,x)=>{S.m={k,x};render()},lm=x=>{$("#lm").textContent=x};
+const ntf=(u,x)=>db.nt.push({id:Date.now()+Math.random(),u,x,t:now().toISOString(),r:0}),admins=()=>db.u.filter(x=>x.role==="Administrator"&&x.a).map(x=>x.id),bd=b=>fac(b.f).name+" · "+b.d+" · "+hh(b.h)+"–"+hh(b.h+1);
+// notifikasi otomatis: pengingat 1 jam sebelum mulai, Expired, dan Completed
+function sweep(){let c=0;db.b.forEach(b=>{const s=st(b),a=T(b.d,b.h),n=now();
+ if(s==="Expired"&&!b.ne){b.ne=1;c++;ntf(b.u,"Booking "+b.id+" kedaluwarsa karena tidak check-in dalam "+G+" menit ("+bd(b)+"). Slot tersedia kembali.")}
+ if(s==="Confirmed"&&!b.nr&&n>=new Date(+a-36e5)){b.nr=1;c++;ntf(b.u,"Pengingat: booking "+b.id+" dimulai pukul "+hh(b.h)+" ("+bd(b)+"). Lakukan check-in tepat waktu.")}
+ if(s==="Completed"&&!b.nd){b.nd=1;c++;ntf(b.u,"Booking "+b.id+" selesai ("+bd(b)+"). Terima kasih telah menggunakan fasilitas.")}});if(c)save()}
+function login(){if(S.lock>Date.now())return lm("Terlalu banyak percobaan. Coba lagi beberapa detik lagi.");
+ const nim=$("#nim").value.trim(),em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;
+ if(!nim||!em||!pw)return lm("NIM, email, dan password wajib diisi");
+ const u=db.u.find(x=>x.nim===nim);
+ if(!u||u.em!==em||u.pw!==H(pw)){S.att++;if(S.att>=3){S.att=0;S.lock=Date.now()+15000;return lm("Login gagal 3 kali. Silakan coba lagi nanti (15 detik).")}return lm("NIM, email, atau password salah. Sisa percobaan: "+(3-S.att))}
+ if(!u.a)return lm("Akun tidak aktif, hubungi Administrator");
+ S.u=u;S.att=0;S.tab="avail";S.f=(db.f.find(f=>f.a)||db.f[0]).id;sweep();const un=db.nt.filter(n=>n.u===u.id&&!n.r).length;S.m=un?{k:"in",x:"Anda memiliki "+un+" notifikasi baru"}:null;render()}
+function act(a,d){const u=S.u,v=i=>$("#"+i).value.trim();S.m=null;
+ if(a==="login")return login();
+ if(a==="fill"){const x=db.u[+d.i];$("#nim").value=x.nim;$("#em").value=x.em;$("#pw").value={Student:"student123",Lecturer:"dosen123",Staff:"staf123",Administrator:"admin123",FacilityManager:"manager123"}[x.role];return}
+ if(a==="out"){S.u=null;S.pend=S.done=S.cf=null;return render()}
+ if(a==="tab"){S.tab=d.t;S.pend=S.done=S.cf=S.ed=null;return render()}
+ if(a==="pick"){S.pend={f:S.f,d:S.d,h:+d.h};S.done=null;return render()}
+ if(a==="ed"){S.ed=d.id;return render()}
+ if(a==="sed"){const b=db.b.find(x=>x.id===S.ed),nd=$("#edd").value,nh=+$("#edh").value;if(!b)return;const o=b.s;b.s="X";const e=validate(usr(b.u),b.f,nd,nh);b.s=o;if(e)return msg("err","Perubahan ditolak: "+e);b.d=nd;b.h=nh;ntf(b.u,"Jadwal booking "+b.id+" diubah oleh Administrator menjadi "+bd(b)+".");save();S.ed=null;return msg("ok","Booking "+b.id+" diubah")}
+ if(a==="svr"){const r=S.rp;if(u.role!=="Administrator"||!r)return;db.rp.push({id:"RP"+String(db.rp.length+1).padStart(3,"0"),...r,at:now().toISOString(),by:u.id});db.u.filter(x=>x.role==="FacilityManager"&&x.a).forEach(x=>ntf(x.id,"Laporan "+r.k+" "+r.p+" tersedia untuk dilihat"));save();return msg("ok","Laporan disimpan dan dapat dilihat Facility Manager")}
+ if(a==="cq"){S.q="";return render()}
+ if(a==="day"){S.d=d.d;S.pend=S.done=null;return render()}
+ if(a==="fc"){S.f=+d.i;S.pend=S.done=null;return render()}
+ if(a==="no"){S.pend=S.cf=S.ed=null;return render()}
+ if(a==="book"){const p=S.pend,e=validate(u,p.f,p.d,p.h);S.pend=null;if(e)return msg("err","Booking ditolak: "+e);
+  const b={id:"BK"+String(++db.n).padStart(3,"0"),u:u.id,f:p.f,d:p.d,h:p.h,s:"Confirmed",c:now().toISOString()};db.b.push(b);ntf(u.id,"Booking "+b.id+" dikonfirmasi: "+bd(b)+".");admins().forEach(i=>i!==u.id&&ntf(i,u.name+" membuat booking "+b.id+" ("+bd(b)+")."));save();S.done=b;return render()}
+ if(a==="ask"){S.cf=d.id;return render()}
+ if(a==="cancel"){const b=db.b.find(x=>x.id===d.id),e=cerr(u,b);S.cf=null;if(e)return msg("err","Pembatalan ditolak: "+e);b.s="Cancelled";b.cb=u.id;b.x=now().toISOString();ntf(b.u,"Booking "+b.id+" dibatalkan"+(b.u!==u.id?" oleh Administrator":"")+" ("+bd(b)+"). Slot tersedia kembali.");admins().forEach(i=>i!==u.id&&i!==b.u&&ntf(i,"Booking "+b.id+" dibatalkan ("+bd(b)+")."));save();return msg("ok","Booking "+b.id+" dibatalkan. Slot tersedia kembali (Court Available Again).")}
+ if(a==="in"){const b=db.b.find(x=>x.id===d.id),s=T(b.d,b.h);if(b.u!==u.id)return msg("err","Check-in hanya dapat dilakukan oleh pemilik booking");if(st(b)!=="Confirmed"||now()<s)return msg("err","Check-in hanya dapat dilakukan mulai jam booking hingga "+G+" menit setelahnya");b.s="CheckedIn";b.ci=now().toISOString();ntf(b.u,"Check-in berhasil untuk booking "+b.id+" ("+bd(b)+").");save();return msg("ok","Check-in berhasil untuk "+b.id)}
+ if(a==="addf"){if(!v("fn"))return msg("err","Nama fasilitas wajib diisi");db.f.push({id:Math.max(0,...db.f.map(f=>f.id))+1,name:v("fn"),t:$("#ft").value,a:1});save();return msg("ok","Fasilitas ditambahkan")}
+ if(a==="tf"){const f=fac(+d.i);f.a=f.a?0:1;save();return msg("ok","Status fasilitas "+f.name+": "+(f.a?"Active":"Inactive"))}
+ if(a==="sch"){const o=+$("#so").value,c=+$("#sc").value;if(!(o>=0&&c<=24&&o<c))return msg("err","Jam buka harus lebih awal dari jam tutup");db.s.o=o;db.s.c=c;save();return msg("ok","Jam operasional disimpan")}
+ if(a==="addc"){if(!v("cd"))return msg("err","Tanggal penutupan wajib diisi");db.s.cl.push({d:v("cd"),n:v("cn")||"Ditutup"});save();return msg("ok","Penutupan khusus ditambahkan")}
+ if(a==="rc"){db.s.cl.splice(+d.i,1);save();return msg("ok","Penutupan dihapus")}
+ if(a==="addu"){const x={id:Math.max(0,...db.u.map(y=>y.id))+1,nim:v("un"),name:v("uname"),em:v("ue").toLowerCase(),pw:H($("#up").value),role:$("#ur").value,a:1};
+  if(!x.nim||!x.name||!x.em||!$("#up").value)return msg("err","Semua data pengguna wajib diisi");if(db.u.some(y=>y.nim===x.nim||y.em===x.em))return msg("err","NIM atau email sudah terdaftar");db.u.push(x);save();return msg("ok","Pengguna ditambahkan")}
+ if(a==="tu"){const x=usr(+d.i);x.a=x.a?0:1;save();return msg("ok","Akun "+x.name+": "+(x.a?"aktif":"nonaktif"))}
+ if(a==="rd"){db.nt.forEach(n=>{if(n.u===u.id)n.r=1});save();return render()}
+ if(a==="clr"){db.nt=db.nt.filter(n=>n.u!==u.id);save();return render()}
+ if(a==="sim"){const x=$("#sim").value;if(x){off=new Date(x).getTime();S.d=ds(now());S.rd=S.d}return render()}
+ if(a==="rs"){off=null;return render()}}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t)act(t.dataset.a,t.dataset)});
+document.addEventListener("input",e=>{if(e.target.id==="bq"){S.q=e.target.value;$("#bt").innerHTML=bkT()}});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.s;if(k){S[k]=k==="f"?+e.target.value:e.target.value;S.pend=S.done=null;render()}});
+const chip=s=>`<span class="ch ${s}">${L[s]||s}</span>`,tbl=(h,r)=>`<div class="ov"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>{let i=0;return x.replace(/<td>/g,()=>`<td data-label="${h[i++]}">`)}).join("")}</table></div>`;
+function loginV(){return`<header><div><b>Sports Facility Booking</b><small>BINUS @Malang</small></div></header><main><div class="cd lg"><div class="lh">${LG}<h1>Pesan lapangan kampus</h1></div><h2>Masuk</h2><p class="mu">Fasilitas buka setiap hari 06:00–19:00. Login dengan NIM (atau nomor induk), email, dan password.</p>
+<label>NIM / nomor induk</label><input id="nim" autocomplete="username"><label>Email</label><input id="em" type="email"><label>Password</label><input id="pw" type="password" autocomplete="current-password">
+<p id="lm" style="color:var(--er);min-height:22px;margin:8px 0"></p><button class="bt p" data-a="login" style="width:100%">Masuk</button>
+<h3 style="margin-top:18px">Akun demo (klik untuk mengisi)</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${db.u.map((x,i)=>`<button class="bt s" data-a="fill" data-i="${i}">${RL[x.role]||x.role}</button>`).join("")}</div></div></main>`}
+function shell(){const u=S.u,ad=u.role==="Administrator",fm=u.role==="FacilityManager",
+ tabs=ad?[["avail","Jadwal Fasilitas"],["fac","Fasilitas"],["sch","Jam Operasional"],["bk","Data Booking"],["usr","Pengguna"],["rep","Laporan"]]:fm?[["avail","Jadwal Fasilitas"],["rep","Laporan"]]:[["avail","Cek & Booking"],["mine","Booking Saya"]];
+ const un=db.nt.filter(n=>n.u===u.id&&!n.r).length;tabs.push(["nt","Notifikasi"+(un?" ("+un+")":"")]);if(!tabs.some(t=>t[0]===S.tab))S.tab="avail";const V={nt:vNt,avail:vAvail,mine:vMine,fac:vFac,sch:vSch,bk:vBk,usr:vUsr,rep:vRep}[S.tab]();
+ return`<header><div class="br">${LG}<div><b>Sports Facility Booking</b><small>BINUS @Malang</small></div></div><div style="text-align:right">${esc(u.name)} · ${RL[u.role]||u.role}<br><button class="bt s" data-a="tab" data-t="nt">🔔 ${un}</button> <button class="bt s" data-a="out">Keluar</button></div></header>
+<main><nav>${tabs.map(t=>`<button class="${t[0]===S.tab?"on":""}" data-a="tab" data-t="${t[0]}"><i>${IT[t[0]]}</i><span>${t[1]}</span></button>`).join("")}</nav>${S.tab==="avail"?heroH(u):""}${S.m?`<div class="m ${S.m.k} toast">${esc(S.m.x)}</div>`:""}${V}</main>
+<footer class="mu"><label>Waktu simulasi (demo): sekarang ${ds(now())} ${pad(now().getHours())}:${pad(now().getMinutes())}</label><div class="row"><input id="sim" type="datetime-local"><button class="bt s" data-a="sim">Terapkan</button><button class="bt s" data-a="rs">Reset</button></div></footer>`}
+function vAvail(){const reg=REG.includes(S.u.role),fs=db.f.filter(f=>f.a||!reg);if(!fs.some(f=>f.id===S.f))S.f=fs[0]?fs[0].id:0;
+ let o=`<div class="cd"><h2>${reg?"Cek ketersediaan & booking":"Jadwal fasilitas harian"}</h2><div class="fc">${fs.map(f=>`<button class="ft ${f.id===S.f?"on":""}" data-a="fc" data-i="${f.id}"><span>${IC[f.t]||"🏟️"}</span>${esc(f.name)}${f.a?"":" (nonaktif)"}</button>`).join("")}</div><div class="ds">${[0,1,2,3,4,5,6].map(i=>{const x=new Date(+now()+i*864e5),k=ds(x);return`<button class="dc ${k===S.d?"on":""}" data-a="day" data-d="${k}"><small>${"Min Sen Sel Rab Kam Jum Sab".split(" ")[x.getDay()]}</small><b>${x.getDate()}</b></button>`}).join("")}<input class="dp" type="date" data-s="d" value="${S.d}" min="${ds(now())}"></div></div>`;
+ if(S.done){const b=S.done;o+=`<div class="tk"><div class="no">✓ Booking dikonfirmasi · No. ${b.id}</div><h3>${IC[fac(b.f).t]||"🏟️"} ${esc(fac(b.f).name)}</h3><div class="dsp" style="font-size:24px">${b.d} · ${hh(b.h)}–${hh(b.h+1)}</div><div class="perf"></div><div class="row"><span class="mu">Status Confirmed, slot kini Booked. Check-in dibuka mulai ${hh(b.h)}.</span><button class="bt p s" data-a="tab" data-t="mine">Lihat booking saya</button></div></div>`}
+ if(S.pend){const p=S.pend;o+=`<div class="bk" data-a="no"></div><div class="sheet"><div style="font-size:44px;line-height:1">${IC[fac(p.f).t]||"🏟️"}</div><h3>${esc(fac(p.f).name)}</h3><p class="mu">${p.d} · ${hh(p.h)}–${hh(p.h+1)} (satu jam)</p><div style="display:flex;gap:8px"><button class="bt" data-a="no" style="flex:1;padding:12px">Batal</button><button class="bt p" data-a="book" style="flex:2;padding:12px">Konfirmasi booking</button></div></div>`}
+ if(S.d<ds(now()))return o+`<div class="m err">Tanggal tidak valid</div>`;
+ const cl=db.s.cl.find(c=>c.d===S.d);if(cl)return o+`<div class="m err">Fasilitas tutup: ${esc(cl.n)}</div>`;
+ let n=0,t=0,g="";for(let h=db.s.o;h<db.s.c;h++){const s=slot(S.f,S.d,h),k=s.s;t++;if(k==="Available")n++;
+  g+=`<div class="sl ${k}"><b>${hh(h)}–${hh(h+1)}</b><span class="ch ${k}" style="align-self:flex-start">${k==="Lewat"?"Sudah lewat":k}</span>${k==="Available"&&reg?`<button class="bt p s" data-a="pick" data-h="${h}">Pesan</button>`:k==="Booked"&&!reg?`<span class="mu">${esc(usr(s.b.u).name)}</span>`:""}</div>`}
+ return o+`<div class="cd"><p class="mu">Slot tersedia: <b>${n}</b> dari ${t} (jam operasional ${hh(db.s.o)}–${hh(db.s.c)}, slot satu jam)</p>${n?"":`<div class="m err">Tidak ada slot tersedia pada tanggal ini</div>`}<div class="gr">${g}</div></div>`}
+function rows(list,adm){return list.sort((a,b)=>(b.d+pad(b.h)).localeCompare(a.d+pad(a.h))).map(b=>{const s=st(b),can=!cerr(S.u,b),ci=s==="Confirmed"&&now()>=T(b.d,b.h)&&b.u===S.u.id;
+ const ac=S.cf===b.id?`Yakin? <button class="bt d s" data-a="cancel" data-id="${b.id}">Ya</button> <button class="bt s" data-a="no">Tidak</button>`:(ci?`<button class="bt p s" data-a="in" data-id="${b.id}">Check In</button> `:"")+(adm&&s==="Confirmed"&&T(b.d,b.h)>now()?`<button class="bt s" data-a="ed" data-id="${b.id}">Ubah</button> `:"")+(can?`<button class="bt d s" data-a="ask" data-id="${b.id}">Batalkan</button>`:"");
+ return`<tr><td>${b.id}</td>${adm?`<td>${esc(usr(b.u).name)}</td>`:""}<td>${esc(fac(b.f).name)}</td><td>${b.d}</td><td>${hh(b.h)}–${hh(b.h+1)}</td><td>${chip(s)}${s==="Expired"||s==="Cancelled"?` <span class="mu">${s==="Cancelled"&&b.cb?"dibatalkan oleh "+esc(usr(b.cb).name)+", ":""}slot tersedia lagi</span>`:""}${s==="Confirmed"&&T(b.d,b.h)>now()?`<span class="mu cdn" data-t="${T(b.d,b.h).toISOString()}"></span>`:""}</td><td>${ac}</td></tr>`})}
+function vMine(){const l=db.b.filter(b=>b.u===S.u.id);return`<div class="cd"><h2>Booking saya (riwayat)</h2>${l.length?tbl(["No","Fasilitas","Tanggal","Jam","Status","Aksi"],rows(l,0)).replace('class="ov"','class="ov cards"'):"<p>Belum ada booking.</p>"}<p class="mu">Pembatalan hanya sebelum jam mulai. Check-in dilakukan mulai jam booking hingga ${G} menit setelahnya; jika tidak, booking menjadi Expired.</p></div>`}
+function heroH(u){const cur=db.b.find(b=>b.u===u.id&&st(b)==="Confirmed"&&T(b.d,b.h)<=now()),nx=db.b.filter(b=>b.u===u.id&&st(b)==="Confirmed"&&T(b.d,b.h)>now()).sort((a,b)=>T(a.d,a.h)-T(b.d,b.h))[0];
+ return`<section class="hero"><div><small>Halo,</small><h1>${esc(u.name.split(" ")[0])}</h1></div><div class="nx">${cur?`<small>Saatnya check-in</small><b>${esc(fac(cur.f).name)}</b><button class="bt s" data-a="tab" data-t="mine">Check in sekarang</button>`:nx?`<small>Booking berikutnya</small><b>${esc(fac(nx.f).name)}</b><span>${nx.d} · ${hh(nx.h)}</span><span class="cdn" data-t="${T(nx.d,nx.h).toISOString()}"></span>`:`<small>Belum ada booking aktif</small><b>${REG.includes(u.role)?"Pilih jam di bawah":"Pantau fasilitas"}</b>`}</div></section>`}
+function vNt(){const l=db.nt.filter(n=>n.u===S.u.id).sort((a,b)=>b.t.localeCompare(a.t));
+ return`<div class="cd"><h2>Notifikasi</h2><div style="display:flex;gap:8px;margin-bottom:10px"><button class="bt s" data-a="rd">Tandai semua dibaca</button><button class="bt d s" data-a="clr">Hapus semua</button></div>${l.length?l.map(n=>{const d=new Date(n.t);return`<div class="nt ${n.r?"":"nw"}"><span class="mu">${ds(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}</span><br>${esc(n.x)}</div>`}).join(""):`<p class="mu">Belum ada notifikasi.</p>`}</div>`}
+function edP(){const b=db.b.find(x=>x.id===S.ed);if(!b)return"";return`<div class="m in"><b>Ubah booking ${b.id}</b> (${esc(usr(b.u).name)} · ${esc(fac(b.f).name)})<div class="row" style="margin-top:8px"><div><label>Tanggal</label><input id="edd" type="date" value="${b.d}" min="${ds(now())}"></div><div><label>Jam mulai</label><select id="edh">${Array.from({length:db.s.c-db.s.o},(_,i)=>db.s.o+i).map(h=>`<option value="${h}" ${h===b.h?"selected":""}>${hh(h)}–${hh(h+1)}</option>`).join("")}</select></div><button class="bt p" data-a="sed">Simpan</button><button class="bt" data-a="no">Batal</button></div></div>`}
+function bkT(){const q=(S.q||"").trim().toLowerCase(),l=db.b.filter(b=>{const u=usr(b.u);return!q||u.name.toLowerCase().includes(q)||u.nim.toLowerCase().includes(q)});
+ return`<p class="mu">${l.length} dari ${db.b.length} booking${q?` untuk “${esc(S.q.trim())}”`:""}</p>`+(l.length?tbl(["No","Pengguna","Fasilitas","Tanggal","Jam","Status","Aksi"],rows(l,1)):`<p>Tidak ada booking atas nama pengguna tersebut.</p>`)}
+function vBk(){return`<div class="cd"><h2>Data booking</h2><div class="row"><div><label>Cari nama pengguna</label><input id="bq" type="search" placeholder="Ketik nama atau NIM" value="${esc(S.q||"")}" autocomplete="off"></div><button class="bt" data-a="cq">Hapus</button></div>${S.ed?edP():""}<div id="bt" style="margin-top:10px">${bkT()}</div></div>`}
+function vFac(){return`<div class="cd"><h2>Kelola fasilitas</h2>${tbl(["Fasilitas","Jenis","Status","Aksi"],db.f.map(f=>`<tr><td>${esc(f.name)}</td><td>${f.t}</td><td><span class="ch ${f.a?"Available":"Closed"}">${f.a?"Active":"Inactive"}</span></td><td><button class="bt s" data-a="tf" data-i="${f.id}">${f.a?"Nonaktifkan":"Aktifkan"}</button></td></tr>`))}
+<h3 style="margin-top:14px">Tambah fasilitas</h3><div class="row"><div><label>Nama</label><input id="fn"></div><div><label>Jenis</label><select id="ft">${["Basketball","Futsal","Volleyball","Badminton"].map(x=>`<option>${x}</option>`).join("")}</select></div><button class="bt p" data-a="addf">Tambah</button></div></div>`}
+function vSch(){return`<div class="cd"><h2>Jam operasional</h2><div class="row"><div><label>Jam buka</label><input id="so" type="number" min="0" max="23" value="${db.s.o}"></div><div><label>Jam tutup</label><input id="sc" type="number" min="1" max="24" value="${db.s.c}"></div><button class="bt p" data-a="sch">Simpan</button></div>
+<h3 style="margin-top:14px">Penutupan khusus</h3>${db.s.cl.map((c,i)=>`<p>${c.d} · ${esc(c.n)} <button class="bt d s" data-a="rc" data-i="${i}">Hapus</button></p>`).join("")||`<p class="mu">Belum ada.</p>`}<div class="row"><div><label>Tanggal</label><input id="cd" type="date"></div><div><label>Keterangan</label><input id="cn"></div><button class="bt p" data-a="addc">Tambah</button></div></div>`}
+function vUsr(){return`<div class="cd"><h2>Kelola pengguna</h2>${tbl(["NIM / ID","Nama","Email","Peran","Status","Aksi"],db.u.map(x=>`<tr><td>${esc(x.nim)}</td><td>${esc(x.name)}</td><td>${esc(x.em)}</td><td>${RL[x.role]||x.role}</td><td>${x.a?"Aktif":"Nonaktif"}</td><td><button class="bt s" data-a="tu" data-i="${x.id}">${x.a?"Nonaktifkan":"Aktifkan"}</button></td></tr>`))}
+<h3 style="margin-top:14px">Tambah pengguna</h3><div class="row"><div><label>NIM / ID</label><input id="un"></div><div><label>Nama</label><input id="uname"></div><div><label>Email</label><input id="ue" type="email"></div><div><label>Peran</label><select id="ur">${["Student","Lecturer","Staff","Administrator","FacilityManager"].map(x=>`<option value="${x}">${RL[x]||x}</option>`).join("")}</select></div><div><label>Password</label><input id="up" type="password"></div><button class="bt p" data-a="addu">Tambah</button></div></div>`}
+function savedT(){const l=db.rp.slice().reverse();return l.length?tbl(["No","Jenis","Periode","Booking","Dibatalkan","Kedaluwarsa","Slot terpakai","Pemanfaatan","Dibuat"],l.map(r=>`<tr><td>${r.id}</td><td>${r.k}</td><td>${r.p}</td><td>${r.n}</td><td>${r.x}</td><td>${r.e}</td><td>${r.u}/${r.t}</td><td>${r.r}%</td><td>${esc(usr(r.by).name)} · ${r.at.slice(0,16).replace("T"," ")}</td></tr>`)):`<p class="mu">Belum ada laporan tersimpan.</p>`}
+function vSaved(){return`<div class="cd"><h2>Laporan tersimpan</h2><p class="mu">Laporan dibuat oleh Administrator dan dapat dilihat di sini.</p>${savedT()}</div>`}
+function vRep(){if(S.u.role==="FacilityManager")return vSaved();const d=S.rt==="d",today=ds(now());let a,b;
+ if(d){a=b=S.rd}else{const[y,m]=S.rm.split("-");a=S.rm+"-01";b=S.rm+"-"+pad(new Date(+y,+m,0).getDate())}
+ let o=`<div class="cd"><h2>${d?"Laporan reservasi harian":"Laporan pemanfaatan fasilitas bulanan"}</h2><div class="row"><div><label>Jenis laporan</label><select data-s="rt"><option value="d" ${d?"selected":""}>Harian</option><option value="m" ${d?"":"selected"}>Bulanan</option></select></div><div><label>${d?"Tanggal":"Bulan"}</label>${d?`<input type="date" data-s="rd" value="${S.rd}" max="${today}">`:`<input type="month" data-s="rm" value="${S.rm}" max="${today.slice(0,7)}">`}</div></div></div>`;
+ if(!a||a>today)return o+`<div class="m err">Tanggal laporan tidak valid</div>`;
+ const bs=db.b.filter(x=>x.d>=a&&x.d<=b),days=[];for(let x=new Date(a+"T00:00:00");ds(x)<=b;x.setDate(x.getDate()+1))days.push(ds(x));
+ const open=days.filter(x=>!db.s.cl.some(c=>c.d===x)).length,cn={};bs.forEach(x=>{const s=st(x);cn[s]=(cn[s]||0)+1});
+ const per=db.f.filter(f=>f.a).map(f=>{const fb=bs.filter(x=>x.f===f.id),u=fb.filter(x=>["Confirmed","CheckedIn","Completed"].includes(st(x))).length,t=open*(db.s.c-db.s.o);return{f,n:fb.length,x:fb.filter(x=>st(x)==="Cancelled").length,u,t,p:t?Math.round(u/t*1000)/10:0}});
+ const U=per.reduce((s,x)=>s+x.u,0),TT=per.reduce((s,x)=>s+x.t,0);S.rp={k:d?"Harian":"Bulanan",p:d?S.rd:S.rm,n:bs.length,x:cn.Cancelled||0,e:cn.Expired||0,u:U,t:TT,r:TT?Math.round(U/TT*1000)/10:0};
+ o+=`<div class="kp"><div><b>${bs.length}</b>Total booking</div><div><b>${cn.Cancelled||0}</b>Dibatalkan</div><div><b>${cn.Expired||0}</b>Kedaluwarsa</div><div><b>${U}/${TT}</b>Slot terpakai</div><div><b>${TT?Math.round(U/TT*1000)/10:0}%</b>Pemanfaatan</div></div>`;
+ o+=`<div class="cd"><h3>Per fasilitas</h3>${tbl(["Fasilitas","Booking","Dibatalkan","Slot terpakai","Total slot","Pemanfaatan"],per.map(x=>`<tr><td>${esc(x.f.name)}</td><td>${x.n}</td><td>${x.x}</td><td>${x.u}</td><td>${x.t}</td><td>${x.p}%</td></tr>`))}</div>`;
+ o+=`<div class="cd"><div class="row" style="align-items:center"><span class="mu">Simpan hasil laporan ini agar dapat dilihat Facility Manager.</span><button class="bt p" data-a="svr">Simpan laporan</button></div></div><div class="cd"><h3>Laporan tersimpan</h3>${savedT()}</div>`;
+ if(d)o+=`<div class="cd"><h3>Daftar reservasi</h3>${bs.length?tbl(["Fasilitas","Jam","Pengguna","Status"],bs.slice().sort((p,q)=>p.f-q.f||p.h-q.h).map(x=>`<tr><td>${esc(fac(x.f).name)}</td><td>${hh(x.h)}–${hh(x.h+1)}</td><td>${esc(usr(x.u).name)}</td><td>${chip(st(x))}</td></tr>`)):"<p>Tidak ada reservasi pada tanggal ini</p>"}</div>`;
+ return o}
+function render(){if(S.u)sweep();$("#app").innerHTML=S.u?shell():loginV();tick()}
+// hitung mundur menuju jam booking (diperbarui tiap detik tanpa merender ulang form)
+const fmt=ms=>{const s=Math.floor(ms/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+" hari ":"")+pad(h)+":"+pad(m)+":"+pad(s%60)};
+function tick(){document.querySelectorAll(".cdn").forEach(e=>{const ms=new Date(e.dataset.t)-now();if(ms<=0){if(!e.dataset.z){e.dataset.z=1;render()}return}e.textContent="Mulai dalam "+fmt(ms)})}
+setInterval(tick,1000);
+render();
+</script></body></html>
